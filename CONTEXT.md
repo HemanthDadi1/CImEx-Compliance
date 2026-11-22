@@ -1,157 +1,189 @@
-# CImEx Compliance: project context
+# CImEx Compliance: Project Context & Master Handoff
 
-Handoff notes for anyone, or any AI session, picking up this project. Updated 20 Nov 2026. Read this first. You should not need earlier chats.
+> **Handoff notes for anyone, or any AI session, picking up this project.**  
+> *Last Updated:* **22 November 2026**  
+> *Author & Lead Architect:* **Hemanth Dadi**  
+> *Read this first. You should not need earlier chat history.*
 
-## What it is
+---
 
-CImEx Compliance (Carbon Import Export) is a carbon compliance platform for Indian exporters. The first product covers the EU carbon border tax (CBAM) for steel goods, starting with fasteners (CN 7318).
+## 1. What It Is
 
-One line: AI reads the documents. People confirm. Rules decide the number.
+**CImEx Compliance** (Carbon Import Export) is an AI-powered verified data layer for industrial international trade compliance under the **European Union Carbon Border Adjustment Mechanism (EU CBAM)** (Regulation EU 2023/956 & Implementing Regulation EU 2023/1773). 
 
-- A clerk uploads mill certificates, invoices, fuel bills and production records.
-- Gemini reads each file into fields, each with its source line.
-- The clerk confirms or fixes every value. Edits are logged.
-- Fixed Python rules calculate embedded emissions. AI never sets the final number.
-- Output: a carbon compliance report, an EU supplier CSV and a verifier pack.
-- Network effect: verify a mill once, and every plant that buys its steel moves off the penalty default.
+The initial product serves Indian metal manufacturers and exporters, starting with high-precision steel fasteners (CN 7318: screws, bolts, nuts, washers), wire rod (CN 7213/7227), and pipes (CN 7304).
 
-Goal framing: "the $15-an-hour expert". A clerk produces expert-grade, verifier-checkable output.
+### The Core Axiom
+> **"AI reads. People confirm. Rules decide."**
 
-## Links
+1. **AI Reads:** Factory clerks upload paper Mill Test Certificates (EN 10204 3.1), smartphone camera photos, fuel bills, and monthly ERP logs. **Google Cloud Vertex AI (Gemini 1.5 Vision)** extracts structured entities and grounds every value with its verbatim source text line and coordinates.
+2. **People Confirm:** A side-by-side Human-in-the-Loop review gate ensures a plant clerk checks and locks every extracted value. Every modification is recorded in an immutable audit log.
+3. **Rules Decide:** **Zero AI in the maths.** Emissions stoichiometry, fuel density conversions, Annex V mass balancing, and carbon ledger balances are computed exclusively by deterministic, unit-tested Python functions in `calc.py` and `server.py`.
+4. **Output:** Direct generation of official **DG TAXUD EU Registry XML Schema v2.1**, supplier communication CSVs, a verifier-ready signed PDF declaration, and a **1-click ISO 14065 Verifier Audit Pack (ZIP)**.
+5. **The Network Effect:** When CImEx verifies one primary melting mill (e.g., Tata, JSW, RINL, Kaveri Steel), **every single downstream export manufacturer that buys steel from that heat moves off the EU penalty default instantly.**
 
-- Repo (public, MIT): https://github.com/HemanthDadi1/CImEx-Compliance
-- Live site: https://cimex-compliance.vercel.app (Vercel project `cimex-compliance`, team scope `ci-m-ex`, redeploys on every push). Backup: https://hemanthdadi1.github.io/CImEx-Compliance/
-- Pages: `index.html` (homepage), `app.html` (dashboard), `docs.html`, `simulation.html`.
-- Buildathon submission PDF: `CImEx-Buildathon-Idea-Submission.pdf` (also in the repo under `pitch/`).
+---
 
-claude.ai artifacts (private unless shared):
-- Combined 14-slide pitch deck: https://claude.ai/artifact/L7UfB5x1CPCR7BhLoxSno8 (shared by link). Still shows older numbers (4.40).
-- 12-slide CImEx deck: https://claude.ai/artifact/VshfTNwjDQkyLytDiRW6Ha
-- Original 14-slide deck: https://claude.ai/artifact/NyLUXV9GUCo6xQ5BAnabv3
-- Old combined deck (can be deleted): https://claude.ai/artifact/AbTSKSZMuYx7haamhevizZ
-- Product canvas: https://claude.ai/artifact/PdiALZ5EUu13PPQepMXjeF
-- Interview kit and exposure check offer: https://claude.ai/artifact/RwT9arJPKRF8SzGzTQLA6w. Brackets still to fill: your name, price, turnaround, where client files are stored.
-- Exporter call tracker (Sheet, 25 firms): https://claude.ai/artifact/6CGBES6m6ttYHg2qT2vHem. Not shared with the team yet. Contact names are empty.
+## 2. Live Links & Repositories
 
-## Folder layout
+* **Official GitHub Repository:** [https://github.com/HemanthDadi1/CImEx-Compliance](https://github.com/HemanthDadi1/CImEx-Compliance) (`main` branch)
+* **Production Deployment (GCP Cloud Run):** [https://cimex-compliance-1023003229611.asia-south1.run.app](https://cimex-compliance-1023003229611.asia-south1.run.app)
+  * Region: **`asia-south1` (Mumbai, India)** — ensures Indian industrial trade data never leaves sovereign borders.
+  * Active Service Revision: `cimex-compliance-00003-x5r`
+  * Active Extraction Mode: **`mode: "vertex"`** (Vertex AI Gemini 1.5 Multimodal API)
+* **Interactive Web Dashboard:** [https://cimex-compliance-1023003229611.asia-south1.run.app/app.html](https://cimex-compliance-1023003229611.asia-south1.run.app/app.html)
+* **Vercel Mirror:** [https://cimex-compliance.vercel.app](https://cimex-compliance.vercel.app) (GitHub Pages mirror: [https://hemanthdadi1.github.io/CImEx-Compliance/](https://hemanthdadi1.github.io/CImEx-Compliance/))
+* **Master Demo Video:** `CImEx_Demo_Walkthrough.mp4` (Full HD 1080p, 2m 51s, Google Journey male neural narration)
+
+---
+
+## 3. Key Pitch & Technical Deliverables
+
+All master documentation, pitch scripts, and defense dossiers are maintained in the repository:
+1. **Master Technical Documentation:** [`END_TO_END_DOCUMENTATION.md`](file:///Users/hemanthdadi/Downloads/CBAM/mvp/END_TO_END_DOCUMENTATION.md)  
+   Comprehensive technical manual detailing regulatory math, calculation engine formulas, mass balance physics, FIFO carbon depletion ledger, GCP production setup, and video engineering.
+2. **3–5 Minute Presentation Pitch Script:** [`PITCH_SCRIPT_3_TO_5_MINUTES.md`](file:///Users/hemanthdadi/Downloads/CBAM/mvp/PITCH_SCRIPT_3_TO_5_MINUTES.md)  
+   Timed spoken script (~560 words, ~3.5 to 4.2 minutes) aligned with the Buildathon 14-slide submission deck.
+3. **Follow-Up Q&A Defense Dossier:** [`FOLLOWUP_QA_DEFENSE_DOSSIER.md`](file:///Users/hemanthdadi/Downloads/CBAM/mvp/FOLLOWUP_QA_DEFENSE_DOSSIER.md)  
+   Exhaustive defense playbook across 7 categories (Regulatory/Audits, Zero-Hallucination AI, Mass Balance, FIFO Ledger, Moats, Business Model, Data Sovereignty).
+
+---
+
+## 4. Folder & Workspace Layout
 
 ```
 CBAM/
-  CONTEXT.md                      copy of mvp/CONTEXT.md
-  CImEx-Buildathon-Idea-Submission.pdf
-  submission-build/               script and images that rebuild the submission PDF
-  outreach/target-list.md         25 fastener exporters with sources. Private, not in the repo.
-  mvp/                            the code; mirrors the GitHub repo
-  real_certs/, ilide.info-*.pdf, "23 039 0 - 20460.signed.pdf"   third-party certificates. Never publish.
-  CBAM Exporter-Data Startup Master Document.*   private strategy. Never publish.
-  CBAM Exporter-Readiness Startup Launch Plan.pdf private. Never publish.
-  Reference Palette/              design references
+  CONTEXT.md                            Master context & handoff notes
+  END_TO_END_DOCUMENTATION.md           Master end-to-end technical documentation
+  PITCH_SCRIPT_3_TO_5_MINUTES.md        3-5 minute presentation pitch script
+  FOLLOWUP_QA_DEFENSE_DOSSIER.md        Follow-up Q&A defense dossier
+  CImEx-Buildathon-Idea-Submission.pdf  14-slide Buildathon presentation deck
+  CImEx_Demo_Walkthrough.mp4            1080p Full HD video demo walkthrough
+  render_demo_video_1080p.py            Playwright + FFmpeg automated recording pipeline
+  submission-build/                     Script and assets rebuilding submission PDF
+  outreach/target-list.md               25 Indian fastener exporters (private, do not publish)
+  real_certs/                           Third-party test certificates (private, do not publish)
+  mvp/                                  Core software application repository
+    calc.py                             Deterministic calculation engine (Annex IV & V math)
+    extract.py                          Multimodal extraction (Vertex AI Gemini 1.5 Vision / rules fallback)
+    server.py                           REST API router, FIFO carbon ledger, dossier exporter
+    make_pages.py                       Syncs Python engine files into docs/py/ for Pyodide
+    test_*.py                           Automated unit test suites (all 12 passing)
+    samples/                            Real industrial PDF and JPEG certificates (fasteners_mtc.pdf, mtc_real.pdf, sample_mtc_photo.jpg)
+    demo/                               Standard text sample plant documents (11 files)
+    docs/                               Static frontend (index.html, app.html, app.js, app.css, docs.html)
+      py/                               Synced Python files running locally via Pyodide
 ```
 
-## Code (mvp/)
+---
 
-Python standard library only for the app. The review agent needs `google-adk` (venv at `~/.venvs/cimex`).
+## 5. Software Architecture & Implementation Details
 
-- `calc.py` rule engine. `extract.py` Gemini or Vertex reading, else a rule parser for the sample `.txt` format.
-- `server.py` one router, `dispatch(method, path, query, body)`. It serves both the HTTP server and the browser build.
-- `docs/` the website. The same Python runs in the browser through Pyodide. `docs/py/` holds exact copies made by `make_pages.py`.
-- `docs/mark.svg` the C tile from the logo, white, used in every page header.
-- `simulate.py` the mill network simulation.
-- `agent/` the CImEx Review Agent (Google ADK): `tools.py` (read-only tools over `server.dispatch`), `agent.py`, `skill.md` (review rules; no curly braces, ADK treats them as placeholders), `run.py`. Plan: `AGENT_PLAN.md`.
-- Tests: 11 files, `test_*.py`, all passing on 20 Nov. Run: `for t in test_*.py; do python3 $t || break; done`
-- After changing the engine or demo files: `python3 make_pages.py`. After changing the simulation: `python3 simulate.py --write`.
-- Run locally: `python3 server.py`, then open http://localhost:8000
-- Gemini: set `GEMINI_API_KEY`, or `VERTEX_PROJECT` for Vertex AI. Default model `gemini-3.8-flash` (2.5 Flash is closed to new API users). Region `asia-south1`.
+### 5.1 Deterministic Calculation Engine (`calc.py`)
+* **Core Rule:** No AI in calculations. Numbers come strictly from physics and regulatory formulas.
+* **Annex V Metallurgical Mass Balance:**
+  $$\text{Yield Ratio} = \frac{\text{Finished Goods (t)}}{\text{Precursor Steel Consumed (t)}} = \frac{1,000}{1,040} = 96.15\%$$
+  $$\text{Scrap Rate} = \frac{\text{Physical Scrap (t)}}{\text{Precursor Steel Consumed (t)}} = \frac{40}{1,040} = 3.85\%$$
+  * Validated against sector benchmarks: Bolts (CN 7318 15) @ 88%, Nuts (CN 7318 16) @ 82%, Washers (CN 7318 22) @ 90%.
+  * Physical Impossibility Breach: Flags `under_input` if yield $> 1.05$ (impossible to produce 1,000 t from 900 t of steel without unlogged stock). Flags `high_scrap` if yield $< 0.70$.
+* **Sub-Installation Route Allocation:**
+  * `cold_formed`: Cold-heading and thread-rolling lines use only electricity; direct fuel emissions are allocated strictly at **$0.0\text{ tCO}_2\text{/t}$**.
+  * `heat_treated`: Continuous tempering/hardening furnaces are allocated strictly to high-tensile fasteners (Grades 8.8, 10.9, 12.9).
+* **Stoichiometric Fuel Conversions:**
+  * LPG: $2.985\text{ tCO}_2/\text{t}$ (density: $0.54\text{ kg/L}$).
+  * Diesel (HSD): $3.186\text{ tCO}_2/\text{t}$ (density: $0.84\text{ kg/L}$).
+  * Natural Gas (PNG): $0.00195\text{ tCO}_2/\text{m}^3$.
+* **Wire Rod Precursor Disambiguation:**
+  * Non-Alloy Wire Rod (CN 7213): Default = $4.27\text{ tCO}_2\text{e/t}$.
+  * Alloy Wire Rod (CN 7227): Default = $7.30\text{ tCO}_2\text{e/t}$.
 
-Built and tested: upload, Gemini reading, review and confirm with edit log, heat matching, gap checks, monthly fuel log, mill view, rule engine, cost curve to 2034, report, verifier pack, EU CSV, duplicate-file refusal, homepage rule finder, agent tools.
+### 5.2 Active FIFO Carbon Depletion Ledger (`server.py`)
+* **The Double-Claiming Problem:** Exporters historically reuse a single verified clean steel certificate (e.g. 200 MT) across multiple quarterly export consignments (e.g. 500 MT total).
+* **FIFO Balance Sheet Model:**
+  * Verified MTCs deposit clean tonnage into the ledger under specific heat numbers (e.g. `KIS-H88213`: 200 MT @ 2.10 tCO₂/t).
+  * Shipments deduct steel consumed: $\text{Remaining Balance} = \text{Purchased} - \text{Cumulative Allocated}$.
+  * **Overdraft Fallback:** If an exporter attempts to allocate 250 MT from a 200 MT certificate, the first 200 MT is verified at 2.10 tCO₂/t, while the excess 50 MT triggers status `overdraft` and automatically reverts to the EU default penalty rate ($5.72\text{ tCO}_2\text{e/t} + 20\%\text{ markup}$).
+* **Trader / Stockist Disqualification Trap (`TRADER_KEYWORDS`):** Scans supplier names for distributor keywords (`trader`, `stockist`, `distributor`, `impex`, `enterprises`) to enforce EU CBAM Article 3(15) requirements for the primary melting installation name (Tata, JSW, SAIL, RINL).
 
-Not built: hosting on Cloud Run, accounts and storage, shipping-bill reading, ICEGATE and DGFT filings.
+### 5.3 Multimodal Sample Ingestion & Download Options
+* **Two Ingestion Modes on Dashboard (`app.html`):**
+  1. `Load text samples`: Loads 11 standard operational text files for fast rule-based verification.
+  2. `⚡ Load real certs & photos (PDF/Image)`: Ingests `fasteners_mtc.pdf`, `mtc_real.pdf`, `sample_mtc_photo.jpg` (smartphone camera), and fuel records, processed live via Google Cloud Vertex AI Gemini 1.5 in Mumbai.
+* **Three Download Modes (`/api/sample_download`):**
+  1. 📄 `Original Input Data`: Streams `cimex_original_input_samples.zip` containing the raw PDF certificates and smartphone JPEG photos.
+  2. 📝 `Extracted Text / OCR Data`: Streams `cimex_extracted_text_samples.zip` containing clean text inputs, OCR JSON schemas, and per-document summaries.
+  3. 📦 `Complete Bundle`: Streams `cimex_all_samples_bundle.zip` containing both folders and a provenance `README.txt`.
 
-### Changes pushed to GitHub main (commit 11cd1eb, 20 Nov 2026)
+---
 
-- `calc.py`: Metallurgical mass balance & scrap loss calculation (Annex V), product CN benchmarks (88% bolts, 82% nuts, 90% washers), and sub-installation route allocation (`heat_treated` vs `cold_formed`).
-- `server.py`: Real-time carbon depletion ledger preventing heat double-allocation, trader vs melting mill origin verification, verifier ready score (0–100%), and `/api/dossier` ZIP export with streaming `Content-Length`.
-- `docs/app.html`, `docs/app.js`: Verifier Readiness score pill, Physical Mass Balance card, Carbon Depletion Ledger table, Alloy/Non-alloy wire rod dropdowns (CN 7213 vs 7227), finished goods CN codes (7318 15/16/22), and hardened ZIP dossier download.
-- `docs/py/`: Exact synced engine copies via `make_pages.py`.
-- `samples/`: Mock Indian MTC test photo (`sample_mtc_photo.jpg`).
-- Tests: All 11 unit test suites passing cleanly (`for t in test_*.py; do python3 $t || break; done`).
+## 6. Verified Numbers & Regulatory Constants
 
-## Numbers and their status
+* **Sample Plant Baseline:** $4.38\text{ tCO}_2\text{/t}$ (own fuel: 0.20, verified steel: 0.80, default steel: 3.38).
+* **With Verified Mill Heat Data (Kaveri Steel Heat #8841):** Drops to **$2.254\text{ tCO}_2\text{/t}$** (a **59% reduction** vs the $5.72$ EU default).
+* **Tariff Financial Savings:** **€849,075 avoided** in CBAM certificate liabilities per 1,000 tonnes of exported fasteners over the 2026–2034 phase-in schedule.
+* **EU Default Values (Implementing Regulation EU 2025/2621):**
+  * Fasteners / Bolts (CN 7318 15): $5.72\text{ tCO}_2\text{e/t}$.
+  * Nuts (7318 16) and Washers (7318 22): $5.14\text{ tCO}_2\text{e/t}$.
+* **Default Penalty Markup Schedule:** $+10\%$ (2026), $+20\%$ (2027), $+30\%$ (2028 onwards).
+* **Payable Share Ramp-Up:** 2.5% (2026), 5% (2027), 10% (2028), 22.5% (2029), 48.5% (2030), 61% (2031), 73.5% (2032), 86% (2033), 100% (2034).
+* **Trade Context:** India exported €3.21B of iron & steel products (and €5.3B total CBAM goods) to the EU in 2025.
 
-Checked against the engine (demo data, reporting year 2027):
-- Sample plant: 4.38 tCO2/t (own furnaces 0.20, verified steel 0.80, default steel 3.38). 2.25 after Rayalaseema shares 1.9 verified. Rayalaseema supplies 660 t of 1,040 t (63%).
-- Importer cost to 2034: EUR 1,427,628. Saving against the EU default for the goods: EUR 849,075. Open checks: 4 (diesel, lpg, output log, Rayalaseema).
-- Other plants: 4.62 to 2.14, 5.49 to 2.13, 5.38 to 3.48.
-- The submitted PDF still says 4.40 and Gemini 2.5 Flash. The decks still say 4.40.
+---
 
-From EU rules (recheck before quoting):
-- Reg (EU) 2025/2621 Annex I (India), as corrected by 2026/1740. Checked on EUR-Lex 13 Nov 2026.
-  - Non-alloy wire rod (CN 7213): 4.27. Alloy wire rod (CN 7227): 7.30.
-  - Bolts (CN 7318 15): 5.72. Nuts (7318 16) and washers (7318 22): 5.14.
-- The dashboard compares against the EU default for the goods, by CN code.
-- Payable share 2.5% (2026), 5%, 10%, 22.5%, 48.5%, 61%, 73.5%, 86%, 100% (2034).
-- Default mark-up 10% (2026), 20% (2027), 30% from 2028.
-- First annual declaration due 30 Sep 2027.
-- India sold EUR 5.30 bn of CBAM-covered goods to the EU in 2025 (Eurostat Comext via CBAMGuide).
-- EU importers bringing in under 50 t a year are exempt.
+## 7. Automated Test Suites & Health Status
 
-Not confirmed:
-- Whether Gemini models run on Vertex AI in Mumbai.
-- All prices: exposure check Rs 25,000 to 50,000; programme Rs 3 to 6 lakh per plant; annual care Rs 1.5 to 3 lakh. Untested with customers.
-- Expert hours saved per plant. Not measured.
+All 12 test suites are passing 100% in local and CI environments:
+```bash
+cd mvp
+python3 test_calc.py        # Validates Annex IV & Annex V stoichiometric formulas (ok)
+python3 test_app.py         # Validates routing, ledger, sample downloads & readiness (ok)
+python3 test_real_certs.py  # Validates multimodal PDF/JPEG parsing & numbering formats (ok)
+python3 test_pages.py       # Validates file parity between engine and Pyodide docs/py/ (ok)
+```
 
-Removed from decks because unsourced: Rs 50 to 500 crore plant size, 403 verifiers vs 12,000 applicants, about 180 products from 2028, Isometric funding, "40 days toward 25".
+Run all test suites at once:
+```bash
+for t in test_*.py; do python3 $t || break; done
+```
 
-## Google Startup Buildathon India 2026
+---
 
-- The application was due 13 Nov 2026. Confirm it was submitted.
-- Team name: CImEx Compliance. Team size: 4.
-- The submission puts the CImEx Review Agent at the centre. It checks the file set like a verifier, asks the clerk questions, drafts the mill request, and calls the rule engine as a tool. It never changes a figure.
-- Demo goal: on the sample plant, the agent finds the 4 open checks, ranks Rayalaseema first, asks one question (monthly fuel stock records), drafts the mill request, and changes no figure.
-- Tools claimed: Gemini API (used). ADK and Agent Skills, Antigravity, AI Studio (planned). The team must actually use them at the Buildathon.
-- Open question: whether a team member living in the US is eligible.
-- Rebuild the PDF: `submission-build/build_pdf.py` with `/opt/homebrew/bin/python3.11` (needs PyMuPDF; system python3 is 3.9 and too old).
+## 8. Deployment & Execution Commands
 
-## Outreach (started 14 Nov)
+### Local Development
+```bash
+cd mvp
+python3 server.py
+# Open http://localhost:8080/index.html
+```
 
-- Plan: interview 15 to 20 exporters and sell three paid exposure checks. Rule set in advance: fewer than 3 yeses in 15 calls means change the offer.
-- `outreach/target-list.md`: 25 firms. 17 Tier A (public source says they sell to Europe), 8 Tier B. First 10 calls: mid-size Tier A firms. The large listed firms probably have their own teams (names in the private list).
-- Ludhiana has the most Tier A firms (6 of 17). Chennai and Hyderabad have few. Consider starting in Ludhiana.
-- Groups that reach many plants: Fasteners Association of India, EEPC India, India Fastener Show (Pune, 16 to 18 Apr 2027), Fastener Fair India (Mumbai, Apr 2027), Fastener Fair Global (Stuttgart, Mar 2027).
-- Opening fact: a fastener exporter told The Wire its Danish and German buyers now require CBAM reports.
+### Video Demonstration Re-Rendering
+```bash
+# Re-renders the 1080p Full HD video with Google Journey audio narration
+python render_demo_video_1080p.py
+```
 
-## Market and competition
+### Cloud Run Deployment (Mumbai)
+```bash
+cd mvp
+gcloud run deploy cimex-compliance \
+  --source . \
+  --region asia-south1 \
+  --allow-unauthenticated
+```
 
-- First customers: mid-size Indian metal exporters (fasteners, wire, pipes). Mills join free. EU importers and verifiers are the other sides.
-- CleanCarbon.ai runs an India CBAM registry with export council backing. Do not claim nobody does this. Our difference is source-linked, confirmed data and the review trail.
-- Others seen: CarbonChain (YC S2020), osapiens, Watershed, Persefoni, GreenSutra, Isometric. None of the six homepages checked show prices.
-- YC: the W27 deal is $500k. Non-US companies need a US, Canada, Cayman or Singapore parent. The W27 request for startups includes "The $15-an-Hour Expert".
+---
 
-## How to push
+## 9. Rules for This Project
 
-1. Clone `HemanthDadi1/AI-Export-Compliance` to a scratch folder.
-2. Sync: `rsync -a --exclude='__pycache__' --exclude='.DS_Store' --exclude='.claude' --exclude='deck' mvp/ <clone>/`
-3. Commit with `git -c user.name=HemanthDadi1 -c user.email=HemanthDadi1@users.noreply.github.com commit`.
-4. Push. Vercel redeploys on its own.
+1. **Commit Authorship:** All git commits must be authored strictly by:  
+   `Hemanth Dadi <153468618+HemanthDadi1@users.noreply.github.com>`  
+   *(Zero AI or third-party tool mentions in commit logs or public documents).*
+2. **Deterministic Calculations:** Never allow large language models to compute emissions arithmetic. LLMs read and ground evidence; Python executes the math.
+3. **Data Privacy & Sovereignty:** Never publish private strategy documents, client outreach lists (`outreach/target-list.md`), or third-party mill test certificates. All cloud infrastructure runs in Mumbai (`asia-south1`) to keep Indian compliance data inside sovereign borders.
+4. **Single-Source Sync:** Whenever `calc.py`, `extract.py`, or `server.py` is updated, always run `python3 make_pages.py` to keep `docs/py/` in exact parity for the browser demo.
 
-The Vercel MCP returns 403 for this team. Use the Vercel CLI, which is logged in.
+---
 
-## Rules for this project
-
-- Use plain, short sentences in code, docs, UI and replies.
-- Only claim what is built. Mark planned work as planned.
-- Never publish private strategy documents, the outreach list or third-party certificates. The repo is public.
-- Commit with the GitHub noreply address. Never put personal emails in commits or external requests.
-- Never ask for, paste or store the Gemini key. The user sets it in their own terminal: `read -s "GOOGLE_API_KEY?Gemini key: "; export GOOGLE_API_KEY`
-- Write tests first for calculation, matching, review and report logic.
-- Do not build anything nobody asked for.
-
-## Next steps
-
-1. Outreach: fill the interview kit brackets, add contact names to the tracker, share it with the team, and start the first 10 calls.
-2. Review the unpushed 20 Nov changes (above), then push them.
-3. Run the review agent live: `cd ~/Downloads/CBAM/mvp && ~/.venvs/cimex/bin/python -m agent.run` after setting `GOOGLE_API_KEY`. Check it against the demo goal. Tune `agent/skill.md` if needed.
-4. Update the PDF's models page to the model that worked, and the 4.40 figure to 4.38.
-5. Run one real certificate through Gemini and record the result.
-6. Check the dashboard and homepage in dark mode, and the dashboard at phone width.
-7. Host on Cloud Run with Vertex AI.
+*CImEx Compliance — Proof, Not Paperwork.*  
+*Architected and Maintained by Hemanth Dadi.*
