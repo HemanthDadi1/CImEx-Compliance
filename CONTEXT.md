@@ -69,7 +69,7 @@ CBAM/
     server.py                           REST API router, FIFO carbon ledger, dossier exporter
     make_pages.py                       Syncs Python engine files into docs/py/ for Pyodide
     test_*.py                           Automated unit test suites (all 12 passing)
-    samples/                            Real industrial PDF and JPEG certificates (fasteners_mtc.pdf, mtc_real.pdf, sample_mtc_photo.jpg)
+    samples/                            Real industrial PDF and JPEG certificates (mtc_real.pdf, sample_mtc_photo.jpg)
     demo/                               Standard text sample plant documents (11 files)
     docs/                               Static frontend (index.html, app.html, app.js, app.css, docs.html)
       py/                               Synced Python files running locally via Pyodide
@@ -108,7 +108,7 @@ CBAM/
 ### 5.3 Multimodal Sample Ingestion & Download Options
 * **Two Ingestion Modes on Dashboard (`app.html`):**
   1. `Load text samples`: Loads 11 standard operational text files for fast rule-based verification.
-  2. `⚡ Load real certs & photos (PDF/Image)`: Ingests `fasteners_mtc.pdf`, `mtc_real.pdf`, `sample_mtc_photo.jpg` (smartphone camera), and fuel records, processed live via Google Cloud Vertex AI Gemini 1.5 in Mumbai.
+  2. `⚡ Load real certs & photos (PDF/Image)`: Ingests `mtc_real.pdf`, `sample_mtc_photo.jpg` (smartphone camera), and fuel records, processed live via Google Cloud Vertex AI Gemini 1.5 in Mumbai.
 * **Three Download Modes (`/api/sample_download`):**
   1. 📄 `Original Input Data`: Streams `cimex_original_input_samples.zip` containing the raw PDF certificates and smartphone JPEG photos.
   2. 📝 `Extracted Text / OCR Data`: Streams `cimex_extracted_text_samples.zip` containing clean text inputs, OCR JSON schemas, and per-document summaries.
