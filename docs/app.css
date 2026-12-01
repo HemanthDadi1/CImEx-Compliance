@@ -300,3 +300,10 @@ section[id], .band { scroll-margin-top:72px; }
   .band { padding:40px 0; } .band h2 { font-size:26px; }
 }
 @media (max-width:480px) { .hide-sm { display:none; } .hero h1 { font-size:30px; } .hero .cta .btn { flex:1; } }
+
+/* Before and after cards on the homepage. */
+.ba .card { display:flex; flex-direction:column; gap:8px; }
+.eyebrow-sm { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); }
+.ba .before::before { content:"Before: "; font-weight:600; color:var(--bad); }
+.ba .after { color:var(--ink); font-weight:600; }
+.ba .after::before { content:"✓ "; color:var(--ok); }
